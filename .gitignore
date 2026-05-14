@@ -1,0 +1,6 @@
+# clasp config contains your scriptId — don't commit it
+.clasp.json
+
+# macOS
+.DS_Store
+._*

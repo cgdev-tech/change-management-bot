@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <base target="_blank" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --brand: #0F3D5C; --brand-mid: #1A5676; --brand-light: #2E86AB;
+      --brand-pale: #EBF4FA; --accent: #27AE60; --warn: #C0392B;
+      --text: #1A2733; --muted: #5C6E7A; --border: #D5E3EC;
+      --bg: #F0F4F8; --card: #fff; --radius: 12px;
+      --shadow: 0 1px 4px rgba(15,61,92,.07),0 4px 16px rgba(15,61,92,.06);
+    }
+    body { font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--text); font-size:15px; line-height:1.6; min-height:100vh; display:flex; flex-direction:column; -webkit-font-smoothing:antialiased; }
+
+    /* Header */
+    header { background:linear-gradient(135deg,var(--brand) 0%,var(--brand-mid) 100%); padding:0 28px; height:58px; display:flex; align-items:center; box-shadow:0 2px 12px rgba(15,61,92,.25); }
+    .hdr { max-width:820px; margin:0 auto; width:100%; display:flex; align-items:center; justify-content:space-between; }
+    .logo { display:flex; align-items:center; gap:11px; }
+    .logo-mark { width:34px; height:34px; background:rgba(255,255,255,.15); border-radius:8px; display:flex; align-items:center; justify-content:center; color:#fff; flex-shrink:0; }
+    .logo-title { font-size:15px; font-weight:700; color:#fff; line-height:1.2; }
+    .logo-sub { font-size:11px; color:rgba(255,255,255,.6); }
+    .badge { background:rgba(255,255,255,.15); color:rgba(255,255,255,.9); font-size:11px; font-weight:600; padding:4px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.2); }
+
+    /* Hero */
+    .hero { background:linear-gradient(180deg,var(--brand-mid) 0%,#1C6B8A 100%); padding:32px 28px 36px; }
+    .hero-inner { max-width:820px; margin:0 auto; }
+    .hero h1 { font-size:24px; font-weight:800; color:#fff; line-height:1.3; letter-spacing:-.4px; margin-bottom:8px; }
+    .hero-accent { color:#7FD4F5; }
+    .hero p { font-size:14px; color:rgba(255,255,255,.75); max-width:520px; line-height:1.7; }
+
+    /* Layout */
+    main { flex:1; padding:24px 28px 40px; }
+    .wrap { max-width:820px; margin:0 auto; display:flex; flex-direction:column; gap:18px; }
+
+    /* Cards */
+    .card { background:var(--card); border-radius:var(--radius); border:1px solid var(--border); box-shadow:var(--shadow); padding:24px 28px; }
+    .card-hdr { display:flex; align-items:center; gap:10px; margin-bottom:6px; }
+    .card-hdr h2 { font-size:16px; font-weight:700; letter-spacing:-.2px; }
+    .card-desc { color:var(--muted); font-size:13px; margin-bottom:18px; }
+    .step-pill { background:var(--brand-pale); color:var(--brand-mid); font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px; letter-spacing:.4px; text-transform:uppercase; border:1px solid #C5DFF0; white-space:nowrap; }
+    .done-pill { background:#E9F7EF; color:#1E8449; border-color:#A9DFBF; display:inline-flex; align-items:center; gap:4px; }
+
+    /* Settings banner */
+    .settings-banner { display:flex; align-items:center; gap:12px; padding:14px 18px; border-radius:10px; border:1.5px solid #F5C842; background:#FFFBEA; margin-bottom:18px; }
+    .settings-banner.ok { border-color:#A9DFBF; background:#E9F7EF; }
+    .settings-banner svg { flex-shrink:0; }
+    .settings-banner .sb-text { flex:1; font-size:13px; color:#7A6000; }
+    .settings-banner.ok .sb-text { color:#1E6B3A; }
+    .settings-input { display:flex; gap:8px; margin-top:10px; }
+    .settings-input input { flex:1; padding:9px 12px; border:1.5px solid var(--border); border-radius:8px; font-family:inherit; font-size:13px; font-family:monospace; }
+    .settings-input input:focus { outline:none; border-color:var(--brand-light); box-shadow:0 0 0 3px rgba(46,134,171,.15); }
+
+    /* Drive input */
+    .drive-section { display:flex; flex-direction:column; gap:10px; }
+    .drive-item { display:flex; gap:8px; align-items:center; }
+    .drive-item input { flex:1; padding:10px 13px; border:1.5px solid var(--border); border-radius:9px; font-family:inherit; font-size:14px; }
+    .drive-item input:focus { outline:none; border-color:var(--brand-light); box-shadow:0 0 0 3px rgba(46,134,171,.15); }
+    .drive-item input::placeholder { color:#A0B4C0; }
+    .drive-files { display:flex; flex-direction:column; gap:7px; margin-top:4px; }
+    .drive-file { display:flex; align-items:center; gap:9px; background:var(--brand-pale); border:1px solid #C5DFF0; border-radius:8px; padding:8px 13px; font-size:13px; }
+    .drive-file .df-name { flex:1; font-weight:500; color:var(--brand); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .drive-file .df-status { font-size:11px; color:var(--muted); }
+    .drive-file .df-remove { background:none; border:none; cursor:pointer; color:var(--muted); padding:0 2px; font-size:13px; border-radius:4px; transition:color .15s; }
+    .drive-file .df-remove:hover { color:var(--warn); }
+
+    /* Divider */
+    .divider { display:flex; align-items:center; gap:12px; color:var(--muted); font-size:13px; margin:18px 0; }
+    .divider::before,.divider::after { content:''; flex:1; height:1px; background:var(--border); }
+
+    /* Textarea */
+    .field-label { font-weight:600; font-size:14px; color:var(--text); margin-bottom:6px; display:block; }
+    .field-hint { font-weight:400; font-size:12px; color:var(--muted); display:block; margin-bottom:8px; }
+    textarea { width:100%; padding:12px 14px; border:1.5px solid var(--border); border-radius:9px; font-family:inherit; font-size:14px; color:var(--text); background:#fff; resize:vertical; line-height:1.65; }
+    textarea::placeholder { color:#A0B4C0; }
+    textarea:focus { outline:none; border-color:var(--brand-light); box-shadow:0 0 0 3px rgba(46,134,171,.15); }
+
+    /* Output checklist */
+    .output-list { display:flex; flex-direction:column; gap:9px; }
+    .output-row { display:flex; align-items:center; gap:13px; padding:13px 15px; border:1.5px solid var(--border); border-radius:10px; cursor:pointer; background:#fff; user-select:none; transition:border-color .15s,background .15s,box-shadow .15s; }
+    .output-row:hover { border-color:var(--brand-light); background:var(--brand-pale); }
+    .output-row input { display:none; }
+    .output-row.checked { border-color:var(--brand-mid); background:var(--brand-pale); box-shadow:0 0 0 3px rgba(26,86,118,.08); }
+    .cb { width:20px; height:20px; flex-shrink:0; border-radius:6px; border:2px solid var(--border); background:#fff; display:flex; align-items:center; justify-content:center; transition:border-color .15s,background .15s; color:transparent; }
+    .output-row.checked .cb { background:var(--brand-mid); border-color:var(--brand-mid); color:#fff; }
+    .oi { width:38px; height:38px; flex-shrink:0; border-radius:9px; display:flex; align-items:center; justify-content:center; }
+    .ot { flex:1; min-width:0; }
+    .ot-name { font-weight:600; font-size:14px; margin-bottom:2px; }
+    .ot-desc { font-size:12px; color:var(--muted); }
+
+    /* Buttons */
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:9px 18px; border-radius:8px; font-size:14px; font-weight:600; font-family:inherit; cursor:pointer; border:none; transition:background .15s,transform .1s,box-shadow .15s; }
+    .btn:active { transform:scale(.98); }
+    .btn-primary { background:linear-gradient(135deg,var(--brand-mid),var(--brand-light)); color:#fff; box-shadow:0 2px 8px rgba(26,86,118,.3); }
+    .btn-primary:hover { filter:brightness(1.05); box-shadow:0 4px 16px rgba(26,86,118,.4); }
+    .btn-primary:disabled { background:#B0BEC5; box-shadow:none; cursor:not-allowed; transform:none; filter:none; }
+    .btn-sm { padding:7px 14px; font-size:13px; }
+    .btn-outline { background:#fff; color:var(--brand-mid); border:1.5px solid var(--border); }
+    .btn-outline:hover { background:var(--brand-pale); border-color:var(--brand-light); }
+    .btn-generate { padding:13px 38px; font-size:16px; border-radius:10px; }
+    .btn-open { display:flex; align-items:center; gap:6px; width:100%; margin-top:12px; padding:10px 16px; background:var(--accent); color:#fff; border-radius:8px; font-size:13px; font-weight:600; font-family:inherit; border:none; cursor:pointer; text-decoration:none; box-shadow:0 2px 8px rgba(39,174,96,.25); }
+    .btn-open:hover { background:#1E8449; }
+
+    /* Generate row */
+    .gen-row { display:flex; flex-direction:column; align-items:center; gap:8px; }
+    .gen-note { font-size:12px; color:var(--muted); }
+
+    /* Status */
+    .status-panel { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); padding:24px 28px; }
+    .status-hdr { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+    .status-title { font-size:15px; font-weight:600; color:var(--brand); }
+    .spinner { width:22px; height:22px; flex-shrink:0; border:3px solid var(--brand-pale); border-top-color:var(--brand-mid); border-radius:50%; animation:spin .8s linear infinite; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    .progress-track { height:5px; background:var(--brand-pale); border-radius:999px; overflow:hidden; margin-bottom:16px; }
+    .progress-fill { height:100%; background:linear-gradient(90deg,var(--brand-mid),var(--brand-light)); border-radius:999px; width:0%; transition:width .5s ease; }
+    .status-steps { display:flex; flex-direction:column; gap:5px; }
+    .sstep { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted); padding:5px 9px; border-radius:6px; }
+    .sstep.active { color:var(--brand); font-weight:600; background:var(--brand-pale); }
+    .sstep.done { color:var(--accent); }
+    .sdot { width:7px; height:7px; border-radius:50%; background:currentColor; flex-shrink:0; }
+
+    /* Results */
+    .results-card { border-left:4px solid var(--accent); }
+    .results-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:13px; }
+    .result-card { border:1.5px solid var(--border); border-radius:10px; padding:18px; background:#fff; }
+    .r-icon { width:40px; height:40px; border-radius:9px; display:flex; align-items:center; justify-content:center; margin-bottom:9px; }
+    .r-name { font-weight:700; font-size:14px; margin-bottom:3px; }
+    .r-desc { font-size:12px; color:var(--muted); }
+
+    /* Error */
+    .error-panel { background:#FDF3F3; border:1.5px solid #EDAEAE; border-radius:var(--radius); padding:14px 18px; display:flex; align-items:flex-start; gap:10px; color:var(--warn); }
+    .error-panel svg { flex-shrink:0; margin-top:1px; }
+    #error-text { font-size:13px; color:#922B21; line-height:1.6; }
+
+    /* Footer */
+    footer { background:var(--brand); padding:14px 28px; }
+    .ftr { max-width:820px; margin:0 auto; display:flex; align-items:center; justify-content:center; gap:10px; color:rgba(255,255,255,.4); font-size:12px; }
+
+    @media(max-width:600px) {
+      header,main,.hero { padding-left:16px; padding-right:16px; }
+      .card { padding:18px; }
+      .results-grid { grid-template-columns:1fr; }
+      .hero h1 { font-size:20px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="hdr">
+    <div class="logo">
+      <div class="logo-mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-title">Change Management Bot</div>
+        <div class="logo-sub">Powered by Google Gemini</div>
+      </div>
+    </div>
+    <span class="badge">Google Apps Script</span>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <h1>Generate change management documents <span class="hero-accent">in your Drive</span></h1>
+    <p>Share a Drive folder of project artifacts, add context, and get a full suite of change management documents created directly in your Google Drive.</p>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+
+    <!-- API Key settings -->
+    <div id="api-banner" class="settings-banner" style="display:none">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B8860B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <div>
+        <div class="sb-text"><strong>Gemini API key required.</strong> Add your key to get started. It's stored in Script Properties — not visible to users.</div>
+        <div class="settings-input">
+          <input type="password" id="api-key-input" placeholder="AIza..." autocomplete="off" />
+          <button class="btn btn-primary btn-sm" onclick="saveKey()">Save Key</button>
+        </div>
+      </div>
+    </div>
+    <div id="api-ok" class="settings-banner ok" style="display:none">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E6B3A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      <div class="sb-text"><strong>Gemini API key is configured.</strong> You're ready to generate documents.</div>
+    </div>
+
+    <!-- Step 1: Input -->
+    <section class="card">
+      <div class="card-hdr">
+        <div class="step-pill">Step 1</div>
+        <h2>Ingest Project Artifacts</h2>
+      </div>
+      <p class="card-desc">Share a Google Drive folder containing your project documents, or paste links to individual files. Also supports Google Docs, Sheets, DOCX, PDF, and plain text files.</p>
+
+      <div class="drive-section">
+        <div class="drive-item">
+          <input type="text" id="folder-url" placeholder="Paste Google Drive folder URL — e.g. https://drive.google.com/drive/folders/…" />
+          <button class="btn btn-outline btn-sm" onclick="loadFolder()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+            Load Folder
+          </button>
+        </div>
+        <div id="drive-files" class="drive-files"></div>
+      </div>
+
+      <div class="divider"><span>and / or</span></div>
+
+      <label class="field-label" for="proj-desc">Project Description</label>
+      <span class="field-hint">Paste a project brief, summary, or any relevant context</span>
+      <textarea id="proj-desc" rows="6" placeholder="Describe the change initiative — what is changing, why, who is affected, key dates, stakeholders, and any other relevant context..."></textarea>
+    </section>
+
+    <!-- Step 2: Outputs -->
+    <section class="card">
+      <div class="card-hdr">
+        <div class="step-pill">Step 2</div>
+        <h2>Select Outputs</h2>
+      </div>
+      <p class="card-desc">Choose which documents to generate. Each will be created as a Google Doc in your Drive.</p>
+
+      <div class="output-list">
+
+        <label class="output-row checked" onclick="toggleRow(this)">
+          <input type="checkbox" value="impact_assessment" checked />
+          <div class="cb"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6 5 9 10 3"/></svg></div>
+          <div class="oi" style="background:#E8F4FB;color:#1A5676">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          </div>
+          <div class="ot">
+            <div class="ot-name">Change Impact Assessment</div>
+            <div class="ot-desc">Stakeholder analysis · Impact by dimension · Risk register · Readiness indicators</div>
+          </div>
+        </label>
+
+        <label class="output-row checked" onclick="toggleRow(this)">
+          <input type="checkbox" value="kickoff_materials" checked />
+          <div class="cb"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6 5 9 10 3"/></svg></div>
+          <div class="oi" style="background:#E9F7EF;color:#1E8449">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <div class="ot">
+            <div class="ot-name">Kickoff Materials &amp; Timeline</div>
+            <div class="ot-desc">Case for change · Phased timeline · Roles &amp; responsibilities · 30-day next steps</div>
+          </div>
+        </label>
+
+        <label class="output-row checked" onclick="toggleRow(this)">
+          <input type="checkbox" value="communications" checked />
+          <div class="cb"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6 5 9 10 3"/></svg></div>
+          <div class="oi" style="background:#FDF2FB;color:#8E44AD">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          </div>
+          <div class="ot">
+            <div class="ot-name">Communications Plan</div>
+            <div class="ot-desc">Audience segments · Comms calendar · Sponsor email · Manager talking points · FAQ</div>
+          </div>
+        </label>
+
+        <label class="output-row checked" onclick="toggleRow(this)">
+          <input type="checkbox" value="template" checked />
+          <div class="cb"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6 5 9 10 3"/></svg></div>
+          <div class="oi" style="background:#FFF8E7;color:#B7770D">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <div class="ot">
+            <div class="ot-name">Template Pre-fill Sheet</div>
+            <div class="ot-desc">Structured project data ready to populate your templates when provided</div>
+          </div>
+        </label>
+
+      </div>
+    </section>
+
+    <!-- Generate -->
+    <div class="gen-row">
+      <button class="btn btn-primary btn-generate" id="gen-btn" onclick="runGenerate()">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        Generate Documents
+      </button>
+      <div class="gen-note">Each document takes ~30–60 seconds · Docs are created in your Google Drive</div>
+    </div>
+
+    <!-- Status -->
+    <div class="status-panel" id="status-panel" style="display:none">
+      <div class="status-hdr">
+        <div class="spinner"></div>
+        <div class="status-title" id="status-title">Starting…</div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="status-steps" id="status-steps"></div>
+    </div>
+
+    <!-- Results -->
+    <section class="card results-card" id="results-section" style="display:none">
+      <div class="card-hdr">
+        <div class="step-pill done-pill">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6 5 9 10 3"/></svg>
+          Done
+        </div>
+        <h2>Documents Created in Drive</h2>
+      </div>
+      <p class="card-desc">Your Google Docs are ready. Click any card to open directly in Google Docs.</p>
+      <div class="results-grid" id="results-grid"></div>
+    </section>
+
+    <!-- Error -->
+    <div class="error-panel" id="error-panel" style="display:none">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <span id="error-text"></span>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="ftr">
+    <span>Change Management Bot</span>
+    <span>·</span>
+    <span>Google Apps Script + Gemini</span>
+  </div>
+</footer>
+
+<script>
+// ── State ──────────────────────────────────────────────────────
+var driveContext = [];   // [{name, text}]
+
+// ── Init ───────────────────────────────────────────────────────
+window.addEventListener('load', function() {
+  google.script.run
+    .withSuccessHandler(function(r) {
+      document.getElementById('api-banner').style.display = r.configured ? 'none' : 'flex';
+      document.getElementById('api-ok').style.display = r.configured ? 'flex' : 'none';
+    })
+    .withFailureHandler(function() {
+      document.getElementById('api-banner').style.display = 'flex';
+    })
+    .getApiKeyStatus();
+});
+
+// ── API key ────────────────────────────────────────────────────
+function saveKey() {
+  var key = document.getElementById('api-key-input').value.trim();
+  if (!key) return showError('Please enter an API key.');
+  google.script.run
+    .withSuccessHandler(function() {
+      document.getElementById('api-banner').style.display = 'none';
+      document.getElementById('api-ok').style.display = 'flex';
+      document.getElementById('api-key-input').value = '';
+    })
+    .withFailureHandler(function(e) { showError(e.message || String(e)); })
+    .saveApiKey(key);
+}
+
+// ── Drive folder loader ────────────────────────────────────────
+function loadFolder() {
+  var url = document.getElementById('folder-url').value.trim();
+  if (!url) return showError('Please paste a Drive folder URL first.');
+  clearError();
+  var btn = document.querySelector('[onclick="loadFolder()"]');
+  btn.disabled = true;
+  btn.textContent = 'Loading…';
+
+  google.script.run
+    .withSuccessHandler(function(r) {
+      btn.disabled = false;
+      btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg> Load Folder';
+      if (!r.success) return showError(r.error);
+      driveContext.push({ name: 'Folder: ' + r.name, text: r.text });
+      renderDriveFiles();
+    })
+    .withFailureHandler(function(e) {
+      btn.disabled = false;
+      btn.innerHTML = 'Load Folder';
+      showError(e.message || String(e));
+    })
+    .readDriveFolder(url);
+}
+
+function renderDriveFiles() {
+  var el = document.getElementById('drive-files');
+  el.innerHTML = '';
+  driveContext.forEach(function(item, i) {
+    var div = document.createElement('div');
+    div.className = 'drive-file';
+    div.innerHTML =
+      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1A5676" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>' +
+      '<span class="df-name">' + escHtml(item.name) + '</span>' +
+      '<span class="df-status">' + Math.round(item.text.length / 1000) + 'k chars</span>' +
+      '<button class="df-remove" onclick="removeDriveItem(' + i + ')">✕</button>';
+    el.appendChild(div);
+  });
+}
+
+function removeDriveItem(i) {
+  driveContext.splice(i, 1);
+  renderDriveFiles();
+}
+
+// ── Output toggles ─────────────────────────────────────────────
+function toggleRow(row) {
+  var cb = row.querySelector('input[type="checkbox"]');
+  cb.checked = !cb.checked;
+  row.classList.toggle('checked', cb.checked);
+}
+
+function getSelectedOutputs() {
+  return Array.from(document.querySelectorAll('.output-row.checked input'))
+    .map(function(cb) { return cb.value; });
+}
+
+// ── Generate ───────────────────────────────────────────────────
+var RESULT_META = {
+  impact_assessment: { icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>', color: '#E8F4FB', stroke: '#1A5676', label: 'Change Impact Assessment', desc: 'Stakeholder impacts · Risk register · Readiness indicators' },
+  kickoff_materials: { icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>', color: '#E9F7EF', stroke: '#1E8449', label: 'Kickoff Materials & Timeline', desc: 'Phased timeline · Roles · Case for change' },
+  communications:    { icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>', color: '#FDF2FB', stroke: '#8E44AD', label: 'Communications Plan', desc: 'Comms calendar · Draft messages · FAQ' },
+  template:          { icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>', color: '#FFF8E7', stroke: '#B7770D', label: 'Template Pre-fill Sheet', desc: 'Structured project data for your templates' },
+};
+
+function runGenerate() {
+  clearError();
+  var outputs = getSelectedOutputs();
+  var desc = document.getElementById('proj-desc').value.trim();
+  var context = buildContext(desc);
+
+  if (!context) return showError('Please load a Drive folder or enter a project description.');
+  if (!outputs.length) return showError('Please select at least one output document.');
+
+  document.getElementById('gen-btn').disabled = true;
+  document.getElementById('results-section').style.display = 'none';
+  document.getElementById('results-grid').innerHTML = '';
+
+  showStatus(outputs);
+  generateNext(outputs, 0, context, {});
+}
+
+function buildContext(desc) {
+  var parts = [];
+  if (desc) parts.push('[Project Description]\n' + desc);
+  driveContext.forEach(function(d) { parts.push('[' + d.name + ']\n' + d.text); });
+  return parts.join('\n\n' + '='.repeat(60) + '\n\n');
+}
+
+function generateNext(outputs, idx, context, results) {
+  if (idx >= outputs.length) {
+    setProgress(100);
+    hideStatus();
+    showResults(results);
+    document.getElementById('gen-btn').disabled = false;
+    return;
+  }
+
+  var type = outputs[idx];
+  var m = RESULT_META[type] || { label: type };
+
+  setProgress(Math.round((idx / outputs.length) * 90));
+  setStatusTitle('Generating: ' + m.label + '… (' + (idx + 1) + ' of ' + outputs.length + ')');
+  updateSteps(outputs, idx);
+
+  google.script.run
+    .withSuccessHandler(function(r) {
+      results[type] = r;
+      generateNext(outputs, idx + 1, context, results);
+    })
+    .withFailureHandler(function(e) {
+      results[type] = { success: false, error: e.message || String(e) };
+      generateNext(outputs, idx + 1, context, results);
+    })
+    .generateDocument(type, context);
+}
+
+// ── Status UI ──────────────────────────────────────────────────
+function showStatus(outputs) {
+  var panel = document.getElementById('status-panel');
+  var steps = document.getElementById('status-steps');
+  steps.innerHTML = outputs.map(function(t, i) {
+    var m = RESULT_META[t] || { label: t };
+    return '<div class="sstep" id="sstep-' + i + '"><div class="sdot"></div>' + m.label + '</div>';
+  }).join('');
+  panel.style.display = 'block';
+  setProgress(4);
+}
+
+function hideStatus() {
+  document.getElementById('status-panel').style.display = 'none';
+}
+
+function setStatusTitle(txt) {
+  document.getElementById('status-title').textContent = txt;
+}
+
+function setProgress(pct) {
+  document.getElementById('progress-fill').style.width = Math.min(pct, 100) + '%';
+}
+
+function updateSteps(outputs, currentIdx) {
+  outputs.forEach(function(_, i) {
+    var el = document.getElementById('sstep-' + i);
+    if (!el) return;
+    el.className = 'sstep' + (i < currentIdx ? ' done' : i === currentIdx ? ' active' : '');
+  });
+}
+
+// ── Results UI ─────────────────────────────────────────────────
+function showResults(results) {
+  var grid = document.getElementById('results-grid');
+  Object.keys(results).forEach(function(type) {
+    var r = results[type];
+    var m = RESULT_META[type] || { icon: '', color: '#F0F4F8', stroke: '#5C6E7A', label: type, desc: '' };
+    var card = document.createElement('div');
+    card.className = 'result-card';
+    if (r.success) {
+      card.innerHTML =
+        '<div class="r-icon" style="background:' + m.color + ';color:' + m.stroke + '">' + m.icon + '</div>' +
+        '<div class="r-name">' + m.label + '</div>' +
+        '<div class="r-desc">' + m.desc + '</div>' +
+        '<a href="' + r.url + '" target="_blank" class="btn-open">' +
+        '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>' +
+        'Open in Google Docs</a>';
+    } else {
+      card.style.borderColor = '#EDAEAE';
+      card.innerHTML =
+        '<div class="r-icon" style="background:#FDF3F3;color:#C0392B">' + m.icon + '</div>' +
+        '<div class="r-name">' + m.label + '</div>' +
+        '<div class="r-desc" style="color:#922B21">Failed: ' + escHtml(r.error || 'Unknown error') + '</div>';
+    }
+    grid.appendChild(card);
+  });
+  var sec = document.getElementById('results-section');
+  sec.style.display = 'block';
+  sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ── Utilities ──────────────────────────────────────────────────
+function showError(msg) {
+  var p = document.getElementById('error-panel');
+  document.getElementById('error-text').textContent = msg;
+  p.style.display = 'flex';
+}
+function clearError() { document.getElementById('error-panel').style.display = 'none'; }
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+</script>
+
+</body>
+</html>
